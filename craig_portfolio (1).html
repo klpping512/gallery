@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Craig · AI Engineer & Supply Chain</title>
+<meta name="description" content="Craig的个人主页 - AI工程师 × 供应链 × 产品">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+html{scroll-behavior:smooth;}
+
+body{
+  background:#050a0f;
+  color:#c8e6ff;
+  font-family:'Rajdhani',sans-serif;
+  overflow-x:hidden;
+  position:relative;
+}
+
+body::before{
+  content:'';
+  position:fixed;inset:0;
+  background-image:
+    linear-gradient(rgba(0,200,255,0.03) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,200,255,0.03) 1px,transparent 1px);
+  background-size:40px 40px;
+  pointer-events:none;z-index:0;
+}
+
+body::after{
+  content:'';
+  position:fixed;inset:0;
+  background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,0.07) 2px,rgba(0,0,0,0.07) 4px);
+  pointer-events:none;z-index:1;
+}
+
+/* NAV */
+.cyber-nav{
+  position:fixed;top:0;left:0;right:0;
+  z-index:100;
+  background:rgba(5,10,15,0.92);
+  border-bottom:1px solid rgba(0,200,255,0.12);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 40px;height:52px;
+  backdrop-filter:blur(10px);
+}
+
+.nav-logo{
+  font-family:'Orbitron',monospace;
+  font-size:15px;font-weight:900;
+  color:#00c8ff;letter-spacing:3px;
+  cursor:pointer;
+}
+
+.nav-links{display:flex;gap:28px;}
+
+.nav-link{
+  font-family:'Share Tech Mono',monospace;
+  font-size:11px;color:rgba(0,200,255,0.45);
+  letter-spacing:2px;text-transform:uppercase;
+  cursor:pointer;border:none;background:none;
+  transition:color 0.2s;padding:4px 0;
+  position:relative;
+}
+
+.nav-link::after{
+  content:'';
+  position:absolute;bottom:-2px;left:0;right:0;
+  height:1px;background:#00c8ff;
+  transform:scaleX(0);transition:transform 0.2s;
+}
+
+.nav-link:hover,.nav-link.active{color:#00c8ff;}
+.nav-link:hover::after,.nav-link.active::after{transform:scaleX(1);}
+
+/* MOBILE NAV TOGGLE */
+.nav-toggle{
+  display:none;
+  background:none;border:1px solid rgba(0,200,255,0.3);
+  color:#00c8ff;
+  font-family:'Share Tech Mono',monospace;
+  font-size:11px;letter-spacing:1px;
+  padding:6px 12px;cursor:pointer;
+}
+
+/* PROGRESS BAR */
+.scroll-progress{
+  position:fixed;top:52px;left:0;right:0;
+  z-index:99;height:2px;
+  background:rgba(0,200,255,0.08);
+}
+
+.scroll-progress-bar{
+  height:100%;
+  background:linear-gradient(90deg,#00c8ff,#ff6b35);
+  width:0%;transition:width 0.08s linear;
+}
+
+/* SECTIONS */
+.page-wrap{
+  position:relative;z-index:2;
+  max-width:920px;margin:0 auto;
+  padding:0 40px;
+}
+
+.section{
+  padding:100px 0 80px;
+  min-height:100vh;
+  display:flex;flex-direction:column;justify-content:center;
+}
+
+.section-short{
+  padding:80px 0 60px;
+  min-height:auto;
+}
+
+/* SCROLL REVEAL */
+.reveal{
+  opacity:0;transform:translateY(36px);
+  transition:opacity 0.7s ease,transform 0.7s ease;
+}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+.reveal-left{opacity:0;transform:translateX(-36px);transition:opacity 0.7s ease,transform 0.7s ease;}
+.reveal-left.visible{opacity:1;transform:translateX(0);}
+
+.reveal-right{opacity:0;transform:translateX(36px);transition:opacity 0.7s ease,transform 0.7s ease;}
+.reveal-right.visible{opacity:1;transform:translateX(0);}
+
+.delay-1{transition-delay:0.1s;}
+.delay-2{transition-delay:0.2s;}
+.delay-3{transition-delay:0.3s;}
+.delay-4{transition-delay:0.4s;}
+.delay-5{transition-delay:0.5s;}
+.delay-6{transition-delay:0.6s;}
+
+/* SCAN FLASH */
+.scan-enter{position:relative;overflow:hidden;}
+.scan-enter::after{
+  content:'';
+  position:absolute;top:0;left:-100%;
+  width:100%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(0,200,255,0.07),transparent);
+}
+.scan-enter.scan-active::after{animation:scanslide 0.65s ease-out forwards;}
+@keyframes scanslide{from{left:-100%;}to{left:100%;}}
+
+/* SECTION DIVIDER */
+.section-divider{
+  display:flex;align-items:center;gap:14px;
+  padding:0;margin:0;
+}
+.divider-label{
+  font-family:'Orbitron',monospace;
+  font-size:11px;font-weight:700;
+  letter-spacing:4px;color:#00c8ff;
+  text-transform:uppercase;white-space:nowrap;
+}
+.divider-line{flex:1;height:1px;background:linear-gradient(90deg,#00c8ff,transparent);}
+.divider-line-rev{flex:1;height:1px;background:linear-gradient(90deg,transparent,#00c8ff);}
+
+/* HERO */
+.hero-tag{
+  font-family:'Share Tech Mono',monospace;
+  font-size:12px;color:#00c8ff;
+  letter-spacing:4px;text-transform:uppercase;
+  margin-bottom:22px;
+  display:flex;align-items:center;gap:8px;
+}
+.blink-dot{
+  width:7px;height:7px;
+  background:#00c8ff;border-radius:50%;
+  animation:blk 1.2s infinite;flex-shrink:0;
+}
+@keyframes blk{0%,100%{opacity:1;}50%{opacity:0;}}
+
+.hero-name{
+  font-family:'Orbitron',monospace;
+  font-size:clamp(44px,9vw,88px);
+  font-weight:900;line-height:1;
+  color:#fff;
+  text-shadow:0 0 50px rgba(0,200,255,0.3);
+  margin-bottom:12px;position:relative;
+}
+.hero-name span{color:#00c8ff;}
+
+.glitch::before,.glitch::after{
+  content:attr(data-text);
+  position:absolute;top:0;left:0;width:100%;
+  font-family:'Orbitron',monospace;font-weight:900;font-size:inherit;
+}
+.glitch::before{color:#ff003c;clip-path:polygon(0 0,100% 0,100% 35%,0 35%);animation:g1 5s infinite;opacity:0;}
+.glitch::after{color:#00c8ff;clip-path:polygon(0 65%,100% 65%,100% 100%,0 100%);animation:g2 5s infinite;opacity:0;}
+@keyframes g1{0%,88%,100%{opacity:0;}89%{opacity:.8;transform:translateX(-3px);}91%{opacity:0;transform:translateX(3px);}93%{opacity:.8;transform:translateX(-2px);}95%{opacity:0;}}
+@keyframes g2{0%,88%,100%{opacity:0;}90%{opacity:.8;transform:translateX(3px);}92%{opacity:0;transform:translateX(-3px);}94%{opacity:.8;transform:translateX(2px);}96%{opacity:0;}}
+
+.hero-sub{
+  font-family:'Share Tech Mono',monospace;
+  font-size:15px;color:#5a8fa8;
+  letter-spacing:2px;margin-bottom:24px;
+}
+.hero-sub em{color:#ff6b35;font-style:normal;}
+
+.hero-desc{
+  font-size:18px;color:#7aaabf;
+  line-height:1.75;max-width:520px;
+  font-weight:300;margin-bottom:30px;
+}
+
+.badges{display:flex;gap:10px;flex-wrap:wrap;}
+.badge{
+  font-family:'Share Tech Mono',monospace;
+  font-size:11px;padding:5px 14px;
+  border:1px solid;letter-spacing:2px;text-transform:uppercase;
+}
+.bc{border-color:#00c8ff;color:#00c8ff;background:rgba(0,200,255,0.07);}
+.bo{border-color:#ff6b35;color:#ff6b35;background:rgba(255,107,53,0.07);}
+.bg{border-color:#39ff14;color:#39ff14;background:rgba(57,255,20,0.07);}
+
+.scroll-hint{
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+  margin-top:48px;
+  animation:bobble 2s infinite;
+}
+@keyframes bobble{0%,100%{transform:translateY(0);}50%{transform:translateY(8px);}}
+.scroll-hint-line{width:1px;height:44px;background:linear-gradient(to bottom,#00c8ff,transparent);}
+.scroll-hint-text{font-family:'Share Tech Mono',monospace;font-size:10px;color:rgba(0,200,255,0.35);letter-spacing:3px;}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;}
+.about-stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.stat-box{
+  background:rgba(5,20,35,0.85);
+  border:1px solid rgba(0,200,255,0.12);
+  padding:22px;text-align:center;
+}
+.stat-num{
+  font-family:'Orbitron',monospace;
+  font-size:34px;font-weight:900;color:#00c8ff;
+  text-shadow:0 0 20px rgba(0,200,255,0.3);
+  display:block;
+}
+.stat-label{
+  font-family:'Share Tech Mono',monospace;
+  font-size:10px;color:#5a8fa8;
+  letter-spacing:2px;text-transform:uppercase;
+  margin-top:4px;display:block;
+}
+
+/* SECTION TYPOGRAPHY */
+.section-num{
+  font-family:'Share Tech Mono',monospace;
+  font-size:11px;color:rgba(0,200,255,0.3);
+  letter-spacing:3px;margin-bottom:14px;
+}
+.section-title{
+  font-family:'Orbitron',monospace;
+  font-size:clamp(24px,4vw,38px);
+  font-weight:700;color:#e0f4ff;
+  margin-bottom:14px;
+  text-shadow:0 0 20px rgba(0,200,255,0.15);
+}
+.section-lead{
+  font-size:16px;color:#7aaabf;
+  line-height:1.75;font-weight:300;
+  max-width:480px;margin-bottom:32px;
+}
+
+/* PROJECTS */
+.projects-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.project-card{
+  background:rgba(5,20,35,0.9);
+  border:1px solid rgba(0,200,255,0.15);
+  padding:26px;position:relative;
+  cursor:pointer;
+  transition:border-color 0.3s,transform 0.25s;
+  overflow:hidden;
+}
+.project-card::before{
+  content:'';
+  position:absolute;top:0;left:0;
+  width:3px;height:100%;
+  background:#00c8ff;
+  transform:scaleY(0);transform-origin:top;
+  transition:transform 0.3s;
+}
+.project-card:hover{border-color:rgba(0,200,255,0.5);transform:translateY(-3px);}
+.project-card:hover::before{transform:scaleY(1);}
+
+.project-card.featured{
+  grid-column:1/-1;
+  display:grid;grid-template-columns:1fr auto;
+  gap:24px;align-items:start;
+  border-color:rgba(255,107,53,0.3);
+}
+.project-card.featured::before{background:#ff6b35;}
+.project-card.featured:hover{border-color:rgba(255,107,53,0.6);}
+
+.project-num{
+  font-family:'Share Tech Mono',monospace;
+  font-size:11px;color:rgba(0,200,255,0.4);
+  letter-spacing:2px;margin-bottom:12px;
+}
+.project-name{
+  font-family:'Orbitron',monospace;
+  font-size:14px;font-weight:700;
+  color:#e0f4ff;margin-bottom:10px;line-height:1.35;
+}
+.project-desc{
+  font-size:13px;color:#5a8fa8;
+  line-height:1.65;font-weight:300;margin-bottom:16px;
+}
+.project-tags{display:flex;flex-wrap:wrap;gap:6px;}
+.tag{
+  font-family:'Share Tech Mono',monospace;
+  font-size:10px;padding:3px 8px;
+  border:1px solid rgba(0,200,255,0.25);
+  color:rgba(0,200,255,0.6);
+  letter-spacing:1px;text-transform:uppercase;
+}
+.tag-o{border-color:rgba(255,107,53,0.25);color:rgba(255,107,53,0.7);}
+.project-arrow{
+  font-family:'Share Tech Mono',monospace;
+  font-size:24px;color:rgba(0,200,255,0.3);
+  align-self:center;
+  transition:color 0.3s,transform 0.3s;
+}
+.project-card:hover .project-arrow{color:#00c8ff;transform:translateX(5px);}
+.featured-badge{
+  font-family:'Share Tech Mono',monospace;
+  font-size:10px;color:#ff6b35;
+  border:1px solid #ff6b35;
+  padding:3px 10px;letter-spacing:2px;
+  display:inline-block;margin-bottom:10px;
+}
+
+/* SKILLS */
+.skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+.skill-block{
+  background:rgba(5,20,35,0.7);
+  border:1px solid rgba(0,200,255,0.1);
+  padding:18px;
+}
+.skill-label{
+  font-family:'Share Tech Mono',monospace;
+  font-size:10px;color:rgba(0,200,255,0.5);
+  letter-spacing:2px;margin-bottom:8px;text-transform:uppercase;
+}
+.skill-bar-wrap{height:3px;background:rgba(0,200,255,0.1);margin-bottom:7px;}
+.skill-bar{
+  height:100%;
+  background:linear-gradient(90deg,#00c8ff,#0066aa);
+  width:0%;transition:width 1.3s cubic-bezier(0.4,0,0.2,1);
+}
+.skill-value{
+  font-family:'Share Tech Mono',monospace;
+  font-size:22px;color:#00c8ff;
+}
+.skill-name{font-size:12px;color:#7aaabf;font-weight:300;margin-top:2px;}
+
+/* CONTACT */
+.contact-row{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:24px;}
+.contact-item{
+  font-family:'Share Tech Mono',monospace;
+  font-size:13px;color:#5a8fa8;
+  padding:12px 20px;
+  border:1px solid rgba(0,200,255,0.15);
+  display:flex;align-items:center;gap:10px;
+  transition:border-color 0.3s,color 0.3s;
+  cursor:pointer;text-decoration:none;
+}
+.contact-item:hover{border-color:rgba(0,200,255,0.5);color:#00c8ff;}
+.cdot{width:6px;height:6px;background:#00c8ff;border-radius:50%;flex-shrink:0;}
+
+/* POPUP QR CARD */
+.contact-popup-wrap{
+  position:relative;
+  display:inline-block;
+}
+.popup-card{
+  position:absolute;
+  bottom:calc(100% + 12px);
+  left:50%;
+  transform:translateX(-50%) translateY(8px) scale(0.92);
+  opacity:0;
+  pointer-events:none;
+  transition:opacity 0.22s ease, transform 0.22s ease;
+  z-index:200;
+  background:#060e18;
+  border:1px solid rgba(0,200,255,0.35);
+  padding:16px;
+  width:180px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:10px;
+}
+.popup-card::before{
+  content:'';
+  position:absolute;
+  bottom:-6px;left:50%;
+  transform:translateX(-50%) rotate(45deg);
+  width:10px;height:10px;
+  background:#060e18;
+  border-right:1px solid rgba(0,200,255,0.35);
+  border-bottom:1px solid rgba(0,200,255,0.35);
+}
+.contact-popup-wrap:hover .popup-card{
+  opacity:1;
+  transform:translateX(-50%) translateY(0) scale(1);
+  pointer-events:auto;
+}
+.popup-qr{
+  width:140px;height:140px;
+  border:1px solid rgba(0,200,255,0.2);
+  display:flex;align-items:center;justify-content:center;
+  position:relative;
+  overflow:hidden;
+}
+.popup-qr img{
+  width:100%;height:100%;
+  object-fit:cover;
+  image-rendering:pixelated;
+}
+.popup-qr-placeholder{
+  width:100%;height:100%;
+  display:flex;align-items:center;justify-content:center;
+  flex-direction:column;gap:6px;
+}
+.popup-label{
+  font-family:'Share Tech Mono',monospace;
+  font-size:10px;
+  color:rgba(0,200,255,0.5);
+  letter-spacing:2px;
+  text-transform:uppercase;
+  text-align:center;
+}
+.popup-value{
+  font-family:'Share Tech Mono',monospace;
+  font-size:11px;
+  color:#00c8ff;
+  letter-spacing:1px;
+  text-align:center;
+  word-break:break-all;
+}
+/* corner accents */
+.popup-card::after{
+  content:'';
+  position:absolute;
+  top:4px;left:4px;
+  width:10px;height:10px;
+  border-top:1px solid #00c8ff;
+  border-left:1px solid #00c8ff;
+}
+.popup-corner-br{
+  position:absolute;
+  bottom:4px;right:4px;
+  width:10px;height:10px;
+  border-bottom:1px solid #00c8ff;
+  border-right:1px solid #00c8ff;
+  pointer-events:none;
+}
+/* scan line inside card */
+.popup-scan{
+  position:absolute;top:0;left:0;right:0;
+  height:2px;
+  background:linear-gradient(90deg,transparent,rgba(0,200,255,0.6),transparent);
+  animation:pscan 2s linear infinite;
+}
+@keyframes pscan{
+  0%{top:0;}100%{top:100%;}
+}
+
+/* TERMINAL */
+.terminal{
+  background:rgba(0,0,0,0.5);
+  border:1px solid rgba(0,200,255,0.15);
+  padding:16px 22px;
+}
+.terminal-line{
+  font-family:'Share Tech Mono',monospace;
+  font-size:12px;color:#39ff14;
+  display:flex;align-items:center;gap:8px;
+  flex-wrap:wrap;
+}
+.t-prompt{color:rgba(57,255,20,0.5);}
+.cursor{
+  display:inline-block;width:8px;height:14px;
+  background:#39ff14;vertical-align:middle;margin-left:4px;
+  animation:blk 0.8s step-end infinite;
+}
+
+/* FOOTER */
+.footer{
+  position:relative;z-index:2;
+  text-align:center;padding:32px 40px;
+  border-top:1px solid rgba(0,200,255,0.08);
+  font-family:'Share Tech Mono',monospace;
+  font-size:11px;color:rgba(0,200,255,0.25);
+  letter-spacing:2px;
+}
+
+/* RESPONSIVE */
+@media(max-width:700px){
+  .cyber-nav{padding:0 20px;}
+  .nav-links{display:none;}
+  .nav-links.open{
+    display:flex;flex-direction:column;gap:0;
+    position:fixed;top:52px;left:0;right:0;
+    background:rgba(5,10,15,0.98);
+    border-bottom:1px solid rgba(0,200,255,0.15);
+    padding:16px 20px;
+  }
+  .nav-link{padding:10px 0;font-size:12px;}
+  .nav-toggle{display:block;}
+  .page-wrap{padding:0 20px;}
+  .section{padding:80px 0 60px;min-height:auto;}
+  .projects-grid,.skills-grid{grid-template-columns:1fr;}
+  .about-grid{grid-template-columns:1fr;}
+  .about-stat-grid{grid-template-columns:1fr 1fr;}
+  .project-card.featured{grid-template-columns:1fr;}
+  .project-card.featured .project-arrow{display:none;}
+  .hero-name{font-size:clamp(36px,12vw,64px);}
+}
+</style>
+</head>
+<body>
+
+<nav class="cyber-nav">
+  <div class="nav-logo" onclick="scrollToSection('hero')">CRAIG._</div>
+  <div class="nav-links" id="navLinks">
+    <button class="nav-link active" onclick="scrollToSection('hero')">HOME</button>
+    <button class="nav-link" onclick="scrollToSection('about')">ABOUT</button>
+    <button class="nav-link" onclick="scrollToSection('projects')">PROJECTS</button>
+    <button class="nav-link" onclick="scrollToSection('skills')">SKILLS</button>
+    <button class="nav-link" onclick="scrollToSection('contact')">CONTACT</button>
+  </div>
+  <button class="nav-toggle" id="navToggle" onclick="toggleNav()">MENU</button>
+</nav>
+
+<div class="scroll-progress"><div class="scroll-progress-bar" id="pbar"></div></div>
+
+<div class="page-wrap">
+
+  <!-- HERO -->
+  <section class="section" id="hero">
+    <div class="reveal" style="transition-delay:0s">
+      <div class="hero-tag"><div class="blink-dot"></div>// 个人主页 v2.0.26</div>
+    </div>
+    <div class="reveal" style="transition-delay:0.15s">
+      <h1 class="hero-name glitch" data-text="CRAIG">CRAIG<span>.</span></h1>
+    </div>
+    <div class="reveal" style="transition-delay:0.25s">
+      <div class="hero-sub">SUPPLY CHAIN × <em>AI ENGINEER</em> × PRODUCT</div>
+    </div>
+    <div class="reveal" style="transition-delay:0.35s">
+      <p class="hero-desc">构建智能物流系统与 AI 驱动工具。将供应链领域知识转化为可运行的代码与产品解决方案。</p>
+    </div>
+    <div class="reveal" style="transition-delay:0.45s">
+      <div class="badges">
+        <span class="badge bc">DeepSeek API</span>
+        <span class="badge bc">LangGraph</span>
+        <span class="badge bo">物流 & 供应链</span>
+        <span class="badge bg">● 求职中</span>
+      </div>
+    </div>
+    <div class="reveal scroll-hint" style="transition-delay:0.6s">
+      <div class="scroll-hint-text">SCROLL</div>
+      <div class="scroll-hint-line"></div>
+    </div>
+  </section>
+
+  <!-- ABOUT DIVIDER -->
+  <div class="section-divider reveal">
+    <div class="divider-line-rev"></div>
+    <div class="divider-label">// 01 · About</div>
+    <div class="divider-line"></div>
+  </div>
+
+  <!-- ABOUT -->
+  <section class="section section-short" id="about">
+    <div class="about-grid">
+      <div>
+        <div class="section-num reveal">SECTION_01</div>
+        <h2 class="section-title reveal delay-1">关于我</h2>
+        <p class="section-lead reveal delay-2">供应链背景 × AI 工程师思维。曾在 Streamax 担任产品实习，专注车载监控产品。正在用代码和 AI 重新定义物流行业的可能性。</p>
+        <div class="badges reveal delay-3">
+          <span class="badge bc">广东</span>
+          <span class="badge bc">应届生</span>
+          <span class="badge bo">Streamax 实习</span>
+        </div>
+      </div>
+      <div class="about-stat-grid">
+        <div class="stat-box reveal delay-1 scan-enter">
+          <span class="stat-num" data-target="3">0</span>
+          <span class="stat-label">AI 项目</span>
+        </div>
+        <div class="stat-box reveal delay-2 scan-enter">
+          <span class="stat-num" data-target="2">0</span>
+          <span class="stat-label">实习经历</span>
+        </div>
+        <div class="stat-box reveal delay-3 scan-enter">
+          <span class="stat-num" data-target="5">0</span>
+          <span class="stat-label">技术栈</span>
+        </div>
+        <div class="stat-box reveal delay-4 scan-enter">
+          <span class="stat-num" data-target="100">0</span>
+          <span class="stat-label">求职热情 %</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS DIVIDER -->
+  <div class="section-divider reveal">
+    <div class="divider-line-rev"></div>
+    <div class="divider-label">// 02 · Projects</div>
+    <div class="divider-line"></div>
+  </div>
+
+  <!-- PROJECTS -->
+  <section class="section section-short" id="projects">
+    <div class="section-num reveal">SECTION_02</div>
+    <h2 class="section-title reveal delay-1">项目展示</h2>
+    <p class="section-lead reveal delay-2">以下是我独立构建的 AI × 物流领域应用，均可实际运行。</p>
+
+    <div class="projects-grid">
+      <div class="project-card featured reveal delay-1 scan-enter">
+        <div>
+          <div class="featured-badge">▲ FEATURED</div>
+          <div class="project-num">// 01</div>
+          <div class="project-name">极端天气物流调度预警系统</div>
+          <p class="project-desc">基于 DeepSeek API Tool Calling 构建的智能预警引擎。实时感知极端气候事件，自动触发物流调度预案，降低供应链断链风险。</p>
+          <div class="project-tags">
+            <span class="tag tag-o">DeepSeek API</span>
+            <span class="tag tag-o">Tool Calling</span>
+            <span class="tag">Python</span>
+            <span class="tag">供应链</span>
+            <span class="tag">实时预警</span>
+          </div>
+        </div>
+        <div class="project-arrow">→</div>
+      </div>
+
+      <div class="project-card reveal delay-2 scan-enter">
+        <div class="project-num">// 02</div>
+        <div class="project-name">客服邮件智能回复生成器</div>
+        <p class="project-desc">电商场景 AI 邮件助手，DeepSeek 驱动，封装为独立 HTML 工具，无需后端部署。</p>
+        <div class="project-tags">
+          <span class="tag">DeepSeek API</span>
+          <span class="tag">HTML</span>
+          <span class="tag">NLP</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal delay-3 scan-enter">
+        <div class="project-num">// 03</div>
+        <div class="project-name">投资组合优化系统</div>
+        <p class="project-desc">Python 量化分析工具，Markowitz 模型资产配置优化，可视化有效前沿。</p>
+        <div class="project-tags">
+          <span class="tag">Python</span>
+          <span class="tag">量化分析</span>
+          <span class="tag">数据可视化</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal delay-4 scan-enter">
+        <div class="project-num">// 04</div>
+        <div class="project-name">供应链 AI Agent（开发中）</div>
+        <p class="project-desc">基于 LangGraph 框架的供应链自治代理，集成多数据源，计划开源至 GitHub。</p>
+        <div class="project-tags">
+          <span class="tag">LangGraph</span>
+          <span class="tag">AI Agent</span>
+          <span class="tag">开源</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS DIVIDER -->
+  <div class="section-divider reveal">
+    <div class="divider-line-rev"></div>
+    <div class="divider-label">// 03 · Tech Stack</div>
+    <div class="divider-line"></div>
+  </div>
+
+  <!-- SKILLS -->
+  <section class="section section-short" id="skills">
+    <div class="section-num reveal">SECTION_03</div>
+    <h2 class="section-title reveal delay-1">技术栈</h2>
+    <div class="skills-grid" style="margin-top:8px">
+      <div class="skill-block reveal delay-1 scan-enter"><div class="skill-label">AI / LLM</div><div class="skill-bar-wrap"><div class="skill-bar" data-width="88"></div></div><div class="skill-value">88%</div><div class="skill-name">DeepSeek · Claude API</div></div>
+      <div class="skill-block reveal delay-2 scan-enter"><div class="skill-label">Python</div><div class="skill-bar-wrap"><div class="skill-bar" data-width="82"></div></div><div class="skill-value">82%</div><div class="skill-name">数据分析 · 自动化</div></div>
+      <div class="skill-block reveal delay-3 scan-enter"><div class="skill-label">Supply Chain</div><div class="skill-bar-wrap"><div class="skill-bar" data-width="90"></div></div><div class="skill-value">90%</div><div class="skill-name">物流 · 跨境电商</div></div>
+      <div class="skill-block reveal delay-4 scan-enter"><div class="skill-label">Product</div><div class="skill-bar-wrap"><div class="skill-bar" data-width="78"></div></div><div class="skill-value">78%</div><div class="skill-name">PRD · 需求分析</div></div>
+      <div class="skill-block reveal delay-5 scan-enter"><div class="skill-label">Frontend</div><div class="skill-bar-wrap"><div class="skill-bar" data-width="70"></div></div><div class="skill-value">70%</div><div class="skill-name">HTML · React</div></div>
+      <div class="skill-block reveal delay-6 scan-enter"><div class="skill-label">English</div><div class="skill-bar-wrap"><div class="skill-bar" data-width="65"></div></div><div class="skill-value">65%</div><div class="skill-name">IELTS Target 6.5</div></div>
+    </div>
+  </section>
+
+  <!-- CONTACT DIVIDER -->
+  <div class="section-divider reveal">
+    <div class="divider-line-rev"></div>
+    <div class="divider-label">// 04 · Contact</div>
+    <div class="divider-line"></div>
+  </div>
+
+  <!-- CONTACT -->
+  <section class="section section-short" id="contact">
+    <div class="section-num reveal">SECTION_04</div>
+    <h2 class="section-title reveal delay-1">联系我</h2>
+    <p class="section-lead reveal delay-2">开放实习 & 校招机会，欢迎物流科技 / 产品 / AI 工程方向的团队聊聊。</p>
+    <div class="contact-row reveal delay-3">
+      <a href="https://github.com/klpping512?tab=repositories" target="_blank" class="contact-item"><div class="cdot"></div>GitHub</a>
+      <a href="https://www.linkedin.com/in/craig-huang-01748b338/" target="_blank" class="contact-item"><div class="cdot"></div>LinkedIn</a>
+
+      <!-- 微信：悬停弹出二维码 -->
+      <div class="contact-popup-wrap">
+        <div class="contact-item"><div class="cdot"></div>微信 / WeChat</div>
+        <div class="popup-card">
+          <div class="popup-scan"></div>
+          <div class="popup-corner-br"></div>
+          <div class="popup-qr" id="wechat-qr">
+            <!-- 替换为你的微信二维码图片：<img src="your-wechat-qr.png" alt="WeChat QR"> -->
+            <!-- 占位二维码（SVG生成，可删除） -->
+            <img src="IMG_6687.jpg" width="136" height="136" viewBox="0 0 136 136" xmlns="http://www.w3.org/2000/svg" style="display:block;background:#060e18;">
+          </div>
+          <div class="popup-label">SCAN TO ADD</div>
+          <div class="popup-value">17665385644</div>
+        </div>
+      </div>
+
+      <!-- Email：悬停弹出地址 -->
+      <div class="contact-popup-wrap">
+        <a href="mailto:your@email.com" class="contact-item"><div class="cdot"></div>Email</a>
+        <div class="popup-card" style="width:220px;">
+          <div class="popup-scan"></div>
+          <div class="popup-corner-br"></div>
+          <div class="popup-qr" id="email-qr">
+            <svg id="email-qr-svg" width="130" height="130" viewBox="0 0 130 130" xmlns="http://www.w3.org/2000/svg"></svg>
+          </div>
+          <div class="popup-label">CLICK TO MAIL</div>
+          <div class="popup-value" id="email-display">klpping512@gmail.com/klpping512@163.com</div>
+        </div>
+      </div>
+    </div>
+    <div class="terminal reveal delay-4">
+      <div class="terminal-line">
+        <span class="t-prompt">craig@portfolio:~$</span>
+        <span id="typed-text"></span>
+        <span class="cursor"></span>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer class="footer">// CRAIG · 2026 · BUILT WITH CODE & CAFFEINE</footer>
+
+<script>
+function scrollToSection(id){
+  const el=document.getElementById(id);
+  if(el) el.scrollIntoView({behavior:'smooth'});
+  const nl=document.getElementById('navLinks');
+  nl.classList.remove('open');
+}
+
+function toggleNav(){
+  document.getElementById('navLinks').classList.toggle('open');
+}
+
+const pbar=document.getElementById('pbar');
+const sections=['hero','about','projects','skills','contact'];
+
+function updateScroll(){
+  const scrollTop=window.pageYOffset;
+  const docH=document.documentElement.scrollHeight-window.innerHeight;
+  pbar.style.width=(docH>0?(scrollTop/docH*100):0).toFixed(1)+'%';
+
+  let active='hero';
+  sections.forEach(id=>{
+    const el=document.getElementById(id);
+    if(el&&el.getBoundingClientRect().top<=80) active=id;
+  });
+  document.querySelectorAll('.nav-link').forEach((l,i)=>{
+    l.classList.toggle('active',sections[i]===active);
+  });
+}
+window.addEventListener('scroll',updateScroll,{passive:true});
+
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(!e.isIntersecting) return;
+    e.target.classList.add('visible');
+    if(e.target.classList.contains('scan-enter')){
+      setTimeout(()=>e.target.classList.add('scan-active'),80);
+    }
+    e.target.querySelectorAll('.skill-bar[data-width]').forEach(b=>{
+      setTimeout(()=>{b.style.width=b.dataset.width+'%';},200);
+    });
+    e.target.querySelectorAll('.stat-num[data-target]').forEach(n=>{
+      const target=parseInt(n.dataset.target);
+      let cur=0;
+      const step=Math.max(1,Math.ceil(target/40));
+      const t=setInterval(()=>{
+        cur=Math.min(cur+step,target);
+        n.textContent=cur;
+        if(cur>=target) clearInterval(t);
+      },28);
+    });
+    io.unobserve(e.target);
+  });
+},{threshold:0.12});
+
+document.querySelectorAll('.reveal,.reveal-left,.reveal-right,.scan-enter,.skill-block,.stat-box').forEach(el=>io.observe(el));
+
+// Typing animation
+const lines=['开放实习 & 校招 · 物流科技 · AI 产品','open to: supply chain · AI engineering · product','>> 正在寻找下一个挑战...'];
+let li=0,ci=0,typing=true;
+const typedEl=document.getElementById('typed-text');
+function typeLoop(){
+  const txt=lines[li];
+  if(typing){
+    typedEl.textContent=txt.slice(0,++ci);
+    if(ci>=txt.length){typing=false;setTimeout(typeLoop,2000);return;}
+  } else {
+    typedEl.textContent=txt.slice(0,--ci);
+    if(ci<=0){typing=true;li=(li+1)%lines.length;setTimeout(typeLoop,400);return;}
+  }
+  setTimeout(typeLoop,typing?46:18);
+}
+setTimeout(typeLoop,1200);
+
+// Trigger visible for elements already in view on load
+document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(el=>{
+  if(el.getBoundingClientRect().top<window.innerHeight) el.classList.add('visible');
+});
+updateScroll();
+
+// ── Pixel QR placeholder generator ──
+function drawPixelQR(svgEl,seed){
+  const size=13,cell=10;
+  const rng=(s)=>{let x=s;return()=>{x=((x*1664525+1013904223)&0xffffffff)>>>0;return x/0xffffffff;};};
+  const rand=rng(seed);
+  const g=[];
+  for(let r=0;r<size;r++){g[r]=[];for(let c=0;c<size;c++){const m=c<size-c?c:size-1-c;if(r===0||r===size-1||c===0||c===size-1)g[r][c]=1;else if((r<3&&m<3)||(r>size-4&&m<3))g[r][c]=1;else g[r][c]=rand()>0.48?1:0;}}
+  [[0,0],[0,size-3],[size-3,0]].forEach(([br,bc])=>{for(let dr=0;dr<3;dr++)for(let dc=0;dc<3;dc++)g[br+dr][bc+dc]=1;});
+  const ns='http://www.w3.org/2000/svg';
+  svgEl.innerHTML='';
+  for(let r=0;r<size;r++)for(let c=0;c<size;c++){
+    const rect=document.createElementNS(ns,'rect');
+    rect.setAttribute('x',c*cell);rect.setAttribute('y',r*cell);
+    rect.setAttribute('width',cell-1);rect.setAttribute('height',cell-1);
+    rect.setAttribute('fill',g[r][c]?'#00c8ff':'#060e18');
+    rect.setAttribute('rx','1');svgEl.appendChild(rect);
+  }
+}
+const wSvg=document.getElementById('wechat-qr-svg');
+const eSvg=document.getElementById('email-qr-svg');
+if(wSvg)drawPixelQR(wSvg,0xA3F7);
+if(eSvg)drawPixelQR(eSvg,0x2C9E);
+
+// ── HOW TO USE YOUR REAL QR IMAGE ──
+// 1. Replace <svg id="wechat-qr-svg"> in HTML with:
+//    <img src="wechat-qr.png" alt="WeChat QR" style="width:130px;height:130px;object-fit:cover;">
+// 2. Do the same for <svg id="email-qr-svg"> if you want an email QR
+// 3. Update "your_wechat_id" and "your@email.com" text in the popup-value divs
+</script>
+</body>
+</html>
